@@ -85,3 +85,48 @@ CihazYoneticisi sinifini dogrudan KonsolBildirimServisi sinifina
 baglamak yerine IBildirimServisi interface'ine bagladim.
 Boylece somut bir sinif yerine soyut bir yapiya bagimli
 olmasini sagladim.
+
+Akıllı Ev Sistemi — Hafta 4 (Final)
+
+Projenin amaci
+
+akıllı ev cihazlarını nesneye yönelik programlama kullanarak yönetmek, otomasyon senaryoları uygulamak ve işlem geçmişini saklamak diyebiliriz.
+
+Temel özellikler
+ Lamba, klima ve güvenlik sistemi ekleme, listeleme, açma ve kapatma.
+ Açık lambalarda %1–100 parlaklık, açık klimalarda 16–30 °C sıcaklık ayarı.
+ Evden Çıkış: tüm lambalar ve klimalar kapanır, güvenlik sistemleri açılır.
+ Gece: lambalar kapanır, klimalar açılıp 24 °C yapılır, güvenlik sistemleri açılır.
+ Başarılı işlemler konsola bildirilir ve islem_gecmisi.txt dosyasına tarih ve saat ile eklenir. Önceki kayıtlar korunur. Cihaz durumları ise yeniden başlatıldığında başlangıç değerlerine döner.
+ Geçersiz girişlerde kullanıcı uyarılır; program çalışmaya devam eder.
+
+Kullanılan OOP kavramları
+
+Soyutlama: Cihaz soyut sınıfı ortak cihaz özelliklerini tanımlar.
+Kalıtım: Lamba, Klima ve GuvenlikSistemi, Cihaz sınıfından türetilir.
+Kapsülleme: cihaz durumu ve ayar değerleri private set ile korunur.
+Çok biçimlilik: BilgileriGoster metodu alt sınıflarda override edilir; senaryolar ISenaryo üzerinden çalıştırılır.
+Interface: IAyarlanabilir, IBildirimServisi ve ISenaryo ortak sözleşmeler sağlar.
+
+Kullanılan SOLID prensipleri
+
+  SRP: cihaz yönetimi, bildirim, senaryo ve dosya işlemleri ayrı sınıflara ayrıldı.
+  OCP: yeni senaryolar ISenaryo uygulanarak eklenebilir; mevcut senaryo çalıştırma metodu değişmez. Menü listesinin güncellenmesi gerekir.
+  LSP: cihaz alt sınıfları ortak Cihaz türü üzerinden kullanılabilir.
+  ISP: yalnızca ayarlanabilir cihazlar IAyarlanabilir interface'ini uygular.
+  DIP: cihaz yöneticisi bildirim için somut sınıf yerine IBildirimServisi kullanır. Dosya servisi ise somut sınıf olarak enjekte edilir.
+
+Programı çalıştırma
+
+Visual Studio'da mevcut C# konsol projesini açın. C# 8 veya daha yeni bir sürüm kullanmanız gerekmektedir. 
+Final kaynak kodunun projedeki tek Program ve cihaz sınıfı tanımlarını içerdiğinden emin olun. Ctrl + Shift + B ile derleyin, Ctrl + F5 ile sorunsuz şekilde çalıştırın.
+
+
+1 - Cihazlari Listele
+2 - Cihaz Ekle
+3 - Cihaz Ac
+4 - Cihaz Kapat
+5 - Cihaz Ayarla
+6 - Senaryo Calistir
+7 - Islem Gecmisini Goster
+0 - Cikis
